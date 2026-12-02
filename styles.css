@@ -482,8 +482,8 @@ h1, h2, h3, h4 { line-height: 1.3; }
 .adobe-icon.id { background: #49021f; color: #ff5ca1; }
 .adobe-icon.ai { background: #330000; color: #ffad33; }
 .brand-icon { width: 32px; height: 32px; }
-.brand-icon[src$="vs-code-icon.svg"],
-.brand-icon[src$="angular-icon.svg"] { width: 28px; height: 28px; }
+.brand-icon[src$="vs-code-icon.svg"] { width: 28px; height: 28px; }
+.brand-icon[src$="react-icon.svg"] { width: 40px; height: 40px; margin-left: -6px; margin-top: -6px; }
 .tool-description { margin-top: 6px !important; font-size: 12px; color: var(--surface-muted); }
 .experience-card { width: 392px; }
 .experience-card details + details { margin-top: 22px; }
