@@ -1,4 +1,30 @@
 document.querySelectorAll(".project-row").forEach((row) => {
+    if (row.children.length > 1) {
+        const heading = row.parentElement.querySelector("h2");
+        const controls = document.createElement("div");
+        controls.className = "project-arrows";
+        for (const [direction, label, symbol] of [[-1, "Previous projects", "←"], [1, "Next projects", "→"]]) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "project-arrow";
+            button.setAttribute("aria-label", label);
+            button.innerHTML = `<span aria-hidden="true">${symbol}</span>`;
+            button.addEventListener("click", () => {
+                const step = row.querySelector("li").getBoundingClientRect().width + parseFloat(getComputedStyle(row).gap || 0);
+                row.scrollBy({ left: direction * step, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+            });
+            controls.append(button);
+        }
+        heading.after(controls);
+        const updateArrows = () => {
+            controls.hidden = row.scrollWidth <= row.clientWidth + 2;
+            controls.children[0].disabled = row.scrollLeft <= 2;
+            controls.children[1].disabled = row.scrollLeft >= row.scrollWidth - row.clientWidth - 2;
+        };
+        row.addEventListener("scroll", updateArrows, { passive: true });
+        new ResizeObserver(updateArrows).observe(row);
+        updateArrows();
+    }
     const cards = Array.from(row.children);
     let cardsFrame;
     let hoveredCard;
